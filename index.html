@@ -14,6 +14,7 @@
 <style>
 :root{color-scheme:dark;--bg:#072C7D;--deep:#041C55;--or:#FF7320;--gold:#FFC24A;--tile:#F4F1EE;--ink:#041C55;--mut:#C9D1E6;--line:rgba(255,255,255,.14);--g0:#FFC24A;--g1:#8FD19E;--g2:#A9C6F5;--g3:#CDAAE8;--r:10px}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 'IBM Plex Sans',Arial,Helvetica,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,p{margin:0}
 button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -51,7 +52,7 @@ h1{font-size:clamp(36px,7.4vw,52px);line-height:1.02;font-weight:700;letter-spac
     <div class="hero">
       <div>
         <h1>Kerstverbinding</h1>
-        <p class="lede">Zestien woorden, vier groepen. <b>Elke dag een nieuwe puzzel</b>, van 18 tot en met 22 december.</p>
+        <p class="lede">Zestien woorden, vier groepen. <b>Elke dag een nieuwe puzzel</b>, van 18 tot en met 22 december. Op eerste kerstdag volgt een bonus.</p>
       </div>
       <svg class="tree" viewBox="0 0 240 272" role="img" aria-label="Kerstboom van gestapelde boeken met lichtjes en cadeaus">
         <defs>
@@ -64,12 +65,12 @@ h1{font-size:clamp(36px,7.4vw,52px);line-height:1.02;font-weight:700;letter-spac
         <ellipse cx="120" cy="264" rx="104" ry="6" fill="#000" opacity=".28"/>
 
         <!-- ster -->
-        <circle cx="120" cy="30" r="30" fill="url(#glow)"/>
+        <circle class="glowpulse" cx="120" cy="30" r="30" fill="url(#glow)"/>
         <g stroke="#FFC24A" stroke-width="1" stroke-linecap="round" opacity=".7">
           <path d="M120 2v6M96 30h-6M150 30h-6M101 11l4 4M139 11l-4 4"/>
         </g>
-        <polygon points="120,14 124.1,24.3 135.2,25.1 126.7,32.2 129.4,42.9 120,37 110.6,42.9 113.3,32.2 104.8,25.1 115.9,24.3" fill="#FFC24A" stroke="#FFE3A3" stroke-width="1" stroke-linejoin="round"/>
-        <polygon points="120,14 124.1,24.3 120,30 115.9,24.3" fill="#FFF1CC" opacity=".8"/>
+        <g class="starpulse"><polygon points="120,14 124.1,24.3 135.2,25.1 126.7,32.2 129.4,42.9 120,37 110.6,42.9 113.3,32.2 104.8,25.1 115.9,24.3" fill="#FFC24A" stroke="#FFE3A3" stroke-width="1" stroke-linejoin="round"/>
+        <polygon points="120,14 124.1,24.3 120,30 115.9,24.3" fill="#FFF1CC" opacity=".8"/></g>
 
         <!-- boeken, van boven naar beneden -->
         <g transform="rotate(-2 120 61)"><rect x="98" y="52" width="44" height="18" rx="2.5" fill="#FF7320"/><rect x="98" y="52" width="44" height="18" rx="2.5" fill="url(#sheen)"/><rect x="104" y="52" width="2.4" height="18" fill="#FFC24A"/><rect x="133.6" y="52" width="2.4" height="18" fill="#FFC24A"/><rect x="111" y="57" width="18" height="8" rx="1" fill="#FFF6EE"/><rect x="114" y="60" width="12" height="1.2" fill="#FF7320"/><rect x="116" y="62.4" width="8" height="1" fill="#FF7320" opacity=".6"/></g>
@@ -118,8 +119,8 @@ h1{font-size:clamp(36px,7.4vw,52px);line-height:1.02;font-weight:700;letter-spac
 </header>
 
 <style>
-.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:24px 0 20px;padding:5px;background:rgba(4,28,85,.55);border:1px solid var(--line);border-radius:14px}
-.tab{min-height:52px;border:0;border-radius:10px;background:transparent;color:#fff;line-height:1.15;padding:6px 2px;display:grid;place-content:center;gap:2px;font-weight:600;font-size:15px;transition:background .15s}
+.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:24px 0 20px;padding:5px;background:rgba(4,28,85,.55);border:1px solid var(--line);border-radius:14px}
+.tab{min-height:52px;border:0;border-radius:10px;background:transparent;color:#fff;line-height:1.15;padding:6px 1px;display:grid;place-content:center;gap:2px;font-weight:600;font-size:15px;white-space:nowrap;transition:background .15s}
 .tab small{font-size:13px;font-weight:400;color:var(--mut)}
 .tab:hover:not(:disabled){background:rgba(255,255,255,.07)}
 .tab[aria-selected=true]{background:#fff;color:var(--ink)}
@@ -137,11 +138,11 @@ main{padding-bottom:32px}
 .tile:hover{background:#fff}
 .tile:active{transform:translateY(1px) scale(.97)}
 .tile.sel{background:var(--or);color:#fff;box-shadow:0 2px 0 #B44A0E}
-.grp{grid-column:1/-1;height:76px;border-radius:var(--r);display:grid;place-content:center;text-align:center;color:var(--ink);padding:0 12px;animation:pop .4s cubic-bezier(.2,.9,.3,1.3)}
+.grp{grid-column:1/-1;min-height:76px;padding-block:8px;border-radius:var(--r);display:grid;place-content:center;text-align:center;color:var(--ink);padding:0 12px;}
 .grp b{font-size:16px;font-weight:700;line-height:1.2}
 .grp span{font-size:15px;line-height:1.3;opacity:.85}
 .grp.mis{opacity:.6}
-@media(max-width:420px){.tile,.grp{height:66px}}
+@media(max-width:420px){.tile{height:66px}.grp{min-height:66px}}
 .shake{animation:shake .38s}
 @keyframes shake{20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
 @keyframes pop{from{transform:scale(.96);opacity:.3}to{transform:none;opacity:1}}
@@ -155,6 +156,8 @@ main{padding-bottom:32px}
 .btn.main{background:#fff;color:var(--ink);border-color:#fff}
 .btn.main:hover:not(:disabled){background:var(--gold);border-color:var(--gold)}
 .btn:disabled{opacity:.35;cursor:default}
+.again{display:block;margin:4px auto 0;min-height:44px;padding:0 12px;background:none;border:0;color:var(--mut);font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.again:hover{color:#fff}
 .toast{height:24px;text-align:center;font-weight:600;font-size:15px;color:var(--gold);margin-top:16px}
 .wait{border:1px solid var(--line);background:rgba(4,28,85,.5);border-radius:16px;padding:36px 24px;text-align:center}
 .wait h2{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
@@ -174,6 +177,7 @@ main{padding-bottom:32px}
       <button class="btn main" id="check" type="button">Controleer</button>
     </div>
     <p class="toast" id="toast" aria-live="polite"></p>
+    <button class="again" id="again" type="button" hidden>Opnieuw beginnen</button>
   </section>
 </main>
 
@@ -191,7 +195,7 @@ main{padding-bottom:32px}
     <h2 id="endTitle"></h2>
     <p id="endText"></p>
     <div class="share" id="shareGrid" aria-hidden="true"></div>
-    <button class="btn main" id="copy" type="button" style="padding:0 26px">Kopieer je uitslag</button>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn main" id="copy" type="button" style="padding:0 26px">Kopieer je uitslag</button><button class="btn" id="again2" type="button" style="padding:0 26px">Opnieuw spelen</button></div>
     <textarea id="copyBox" hidden readonly aria-label="Je uitslag om te kopiëren"></textarea>
   </div>
 </section>
@@ -218,6 +222,28 @@ footer ol{margin:0;padding-left:20px;color:var(--mut);display:grid;gap:4px}
   </div>
 </footer>
 
+<style>
+.tile.in{animation:drop .5s cubic-bezier(.2,.8,.3,1.25) both;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes drop{from{opacity:0;transform:translateY(-16px) rotate(-3deg) scale(.92)}}
+.tile.sel{transform:translateY(-3px)}
+.tile.just{animation:wiggle .35s ease}
+@keyframes wiggle{30%{transform:translateY(-5px) rotate(-3deg)}65%{transform:translateY(-3px) rotate(2deg)}}
+.grp.new{animation:pop .55s cubic-bezier(.2,.9,.3,1.35)}
+.lives span{display:block;transform-origin:50% 0}
+.lives .drop{animation:fall .7s cubic-bezier(.5,0,.8,.6) both}
+@keyframes fall{0%{opacity:1;transform:none}40%{opacity:1;transform:rotate(-18deg)}100%{opacity:.28;transform:translateY(5px) rotate(20deg)}}
+.toast.show{animation:toastin .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes toastin{from{opacity:0;transform:translateY(6px) scale(.95)}}
+.starpulse,.glowpulse{transform-box:fill-box;transform-origin:center}
+.starpulse{animation:pulse 3.2s ease-in-out infinite}
+.glowpulse{animation:glowp 3.2s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08) rotate(8deg)}}
+@keyframes glowp{50%{transform:scale(1.3);opacity:.75}}
+.end{animation:pop .6s cubic-bezier(.2,.9,.3,1.3)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+</style>
+<canvas id="fx" aria-hidden="true"></canvas>
+
 <script>
 {
 const DAGEN = [
@@ -231,7 +257,7 @@ const DAGEN = [
     {n:'Kerstplanten', w:['Hulst','Maretak','Amaryllis','Kerstroos']},
     {n:'Organisaties', w:['KB','VOB','OCW','OCLC']},
     {n:'Programma’s in het netwerk', w:['WaU','SALI','COBRA','OBCP']},
-    {n:'Verstopte afkorting: AV, POI, CERT, IBL', w:['Kerstavond','Poinsettia','Kerstconcert','Bibliotheek']}
+    {n:'Slangen', w:['Python','Adder','Boa','Mamba']}
   ],
   [
     {n:'Oud en nieuw', w:['Oliebol','Appelflap','Aftellen','Champagne']},
@@ -247,11 +273,18 @@ const DAGEN = [
   ],
   [
     {n:'In de stal', w:['Os','Ezel','Kribbe','Ster']},
-    {n:'Rendieren van de kerstman', w:['Komeet','Cupido','Donder','Bliksem']},
     {n:'Schreven een kerstverhaal', w:['Dickens','Andersen','Bomans','Hoffmann']},
-    {n:'Kom je tegen in Wise', w:['Lener','Exemplaar','Titel','Reservering']}
+    {n:'Rendieren van de kerstman', w:['Komeet','Cupido','Danser','Rudolf']},
+    {n:'Weer', w:['Hagel','Storm','Donder','Bliksem']}
+  ],
+  [
+    {n:'___nacht', w:['Kerst','Oudejaars','Bruids','Midzomer']},
+    {n:'Kerst in andere talen', w:['Jul','Natale','Weihnachten','Joulu']},
+    {n:'___boek', w:['Kook','Prenten','Kas','Gezang']},
+    {n:'Na Stille, Jingle, Last en Feliz', w:['Nacht','Bells','Christmas','Navidad']}
   ]
 ];
+const DATUM = [18, 19, 20, 21, 22, 25];
 const KLEUR = ['var(--g0)','var(--g1)','var(--g2)','var(--g3)'];
 const EMOJI = ['\u{1F7E8}','\u{1F7E9}','\u{1F7E6}','\u{1F7EA}'];
 const DAGNAAM = ['zo','ma','di','wo','do','vr','za'];
@@ -259,13 +292,41 @@ const MAXF = 4;
 const LOCK = '<svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true" style="vertical-align:-1px;margin-right:3px"><rect x="1" y="6" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 const BAL = '<svg viewBox="0 0 16 20" aria-hidden="true"><rect x="5.5" y="0.5" width="5" height="4" rx="1" fill="#C9D1E6"/><circle cx="8" cy="12" r="7.2" fill="#FFC24A"/><path d="M1.6 10.5q6.4 3 12.8 0" stroke="#FF7320" stroke-width="1.6" fill="none"/><circle cx="5.2" cy="9" r="1.6" fill="#fff" opacity=".7"/></svg>';
 const test = location.hash === '#test';
-const datum = i => new Date(2026, 11, 18 + i);
+const datum = i => new Date(2026, 11, DATUM[i]);
 const vandaag = new Date(); vandaag.setHours(0,0,0,0);
 const open = i => test || vandaag >= datum(i);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const hussel = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+const fx = $('fx'), ctx = fx.getContext('2d');
+const stil = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const KL = ['#FFC24A','#FF7320','#ffffff','#8FD19E','#A9C6F5'];
+let parts = [], raf = 0;
+function maat(){ const d = devicePixelRatio || 1; fx.width = innerWidth * d; fx.height = innerHeight * d; ctx.setTransform(d, 0, 0, d, 0, 0); }
+function voegToe(x, y, n, kracht, op){
+  for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, v = (Math.random() * .6 + .4) * kracht; parts.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - op, r: Math.random() * 3 + 2, c: KL[i % KL.length], t: i % 3, rot: Math.random() * 6, vr: (Math.random() - .5) * .3, life: 0, max: 70 + Math.random() * 50}); }
+  if (!raf) { maat(); raf = requestAnimationFrame(stap); }
+}
+function burst(el){ if (stil || !el) return; const r = el.getBoundingClientRect(); voegToe(r.left + r.width / 2, r.top + r.height / 2, 36, 7, 3); }
+function feest(){ if (stil) return; for (let k = 0; k < 6; k++) setTimeout(() => voegToe(innerWidth * (.15 + .7 * Math.random()), innerHeight * (.25 + .2 * Math.random()), 40, 9, 4), k * 200); }
+function sterVorm(r){ ctx.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); ctx.fill(); }
+function stap(){
+  ctx.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(p => p.life < p.max);
+  for (const p of parts) {
+    p.life++; p.vy += .18; p.vx *= .985; p.vy *= .985; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+    ctx.globalAlpha = Math.max(0, 1 - p.life / p.max); ctx.fillStyle = p.c;
+    ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    if (p.t === 0) sterVorm(p.r * 1.7); else if (p.t === 1) { ctx.beginPath(); ctx.arc(0, 0, p.r, 0, 7); ctx.fill(); } else ctx.fillRect(-p.r, -p.r * .5, p.r * 2, p.r);
+    ctx.restore();
+  }
+  ctx.globalAlpha = 1;
+  raf = parts.length ? requestAnimationFrame(stap) : 0;
+}
+addEventListener('resize', () => { if (raf) maat(); });
+let animIn = false, just = null, nieuw = -1, valt = false;
 
 const sleutel = i => 'sdi-kerst26-dag' + (i + 1);
 function laad(i){
@@ -283,12 +344,12 @@ function tabs(){
     const d = datum(i), lbl = DAGNAAM[d.getDay()] + ' ' + d.getDate();
     const o = open(i), s = o ? laad(i) : null;
     const af = s && s.klaar ? '<span class="st" style="background:' + (s.gewonnen ? 'var(--g1)' : 'var(--or)') + '"></span>' : '';
-    return '<button class="tab" role="tab" type="button" data-i="' + i + '" aria-selected="' + (i === dag) + '"' + (o ? '' : ' disabled') + '><span>' + (o ? '' : LOCK) + 'Dag ' + (i + 1) + af + '</span><small>' + lbl + '</small></button>';
+    return '<button class="tab" role="tab" type="button" data-i="' + i + '" aria-selected="' + (i === dag) + '"' + (o ? '' : ' disabled') + '><span>' + (o ? '' : LOCK) + (i < 5 ? 'Dag ' + (i + 1) : 'Kerst') + af + '</span><small>' + lbl + '</small></button>';
   }).join('');
 }
 
 function kies(i){
-  dag = i; st = laad(i); sel = [];
+  dag = i; st = laad(i); sel = []; animIn = true;
   volgorde = hussel(DAGEN[i].flatMap((g, gi) => st.solved.includes(gi) ? [] : g.w));
   $('toast').textContent = '';
   tabs(); teken();
@@ -300,18 +361,21 @@ function teken(){
   const groepen = DAGEN[dag];
   const rijen = st.solved.slice();
   if (st.klaar && !st.gewonnen) for (let gi = 0; gi < 4; gi++) if (!rijen.includes(gi)) rijen.push(gi);
-  const opgelost = rijen.map(gi => '<div class="grp' + (st.solved.includes(gi) ? '' : ' mis') + '" style="background:' + KLEUR[gi] + '"><b>' + esc(groepen[gi].n) + '</b><span>' + groepen[gi].w.map(esc).join(', ') + '</span></div>').join('');
+  const opgelost = rijen.map(gi => '<div class="grp' + (st.solved.includes(gi) ? '' : ' mis') + (gi === nieuw ? ' new' : '') + '" style="background:' + KLEUR[gi] + '"><b>' + esc(groepen[gi].n) + '</b><span>' + groepen[gi].w.map(esc).join(', ') + '</span></div>').join('');
   const rest = st.klaar ? [] : volgorde.filter(w => !st.solved.includes(groepVan(w)));
-  $('grid').innerHTML = opgelost + rest.map(w => '<button type="button" class="tile' + (sel.includes(w) ? ' sel' : '') + '" aria-pressed="' + sel.includes(w) + '" data-w="' + esc(w) + '">' + esc(w) + '</button>').join('');
-  $('lives').innerHTML = Array.from({length:MAXF}, (_, k) => '<span class="' + (k >= MAXF - st.fouten ? 'used' : '') + '">' + BAL + '</span>').join('');
+  $('grid').innerHTML = opgelost + rest.map((w, k) => '<button type="button" style="--i:' + k + '" class="tile' + (sel.includes(w) ? ' sel' : '') + (animIn ? ' in' : '') + (w === just ? ' just' : '') + '" aria-pressed="' + sel.includes(w) + '" data-w="' + esc(w) + '">' + esc(w) + '</button>').join('');
+  $('lives').innerHTML = Array.from({length:MAXF}, (_, k) => '<span class="' + (k >= MAXF - st.fouten ? 'used' : '') + (valt && k === MAXF - st.fouten ? ' drop' : '') + '">' + BAL + '</span>').join('');
   $('status').hidden = $('ctrl').hidden = st.klaar;
   $('check').disabled = sel.length !== 4;
   $('clear').disabled = sel.length === 0;
+  $('again').hidden = st.klaar || (st.pogingen.length === 0 && sel.length === 0);
+  const nw = nieuw; animIn = false; just = null; nieuw = -1; valt = false;
   eind();
+  if (nw >= 0) burst(document.querySelector('.grp.new'));
 }
 
 function deeltekst(){
-  return 'Kerstverbinding SDI, dag ' + (dag + 1) + '\n' + st.pogingen.map(p => p.map(g => EMOJI[g]).join('')).join('\n') + '\nhttps://cooperatie-sdi.github.io/kerstspel/';
+  return 'Kerstverbinding SDI, ' + (dag < 5 ? 'dag ' + (dag + 1) : 'kerstbonus') + '\n' + st.pogingen.map(p => p.map(g => EMOJI[g]).join('')).join('\n') + '\nhttps://cooperatie-sdi.github.io/kerstspel/';
 }
 
 function eind(){
@@ -320,13 +384,13 @@ function eind(){
   if (!st.klaar) return;
   $('endTitle').textContent = st.gewonnen ? (st.fouten === 0 ? 'Foutloos. Knap.' : 'Opgelost!') : 'Net niet';
   $('endText').textContent = st.gewonnen
-    ? 'Je had ' + st.fouten + (st.fouten === 1 ? ' fout' : ' fouten') + '. ' + (dag < 4 ? 'Morgen staat er een nieuwe puzzel klaar.' : 'Dat was de laatste. Fijne kerst!')
-    : 'De oplossing staat hierboven. ' + (dag < 4 ? 'Morgen nieuwe kansen.' : 'Fijne kerst!');
+    ? 'Je had ' + st.fouten + (st.fouten === 1 ? ' fout' : ' fouten') + '. ' + (dag < 4 ? 'Morgen staat er een nieuwe puzzel klaar.' : dag === 4 ? 'Op eerste kerstdag volgt nog een bonuspuzzel.' : 'Dat was de laatste. Fijne kerst!')
+    : 'De oplossing staat hierboven. ' + (dag < 4 ? 'Morgen nieuwe kansen.' : dag === 4 ? 'Op eerste kerstdag volgt nog een bonuspuzzel.' : 'Fijne kerst!');
   $('shareGrid').innerHTML = st.pogingen.map(p => '<div>' + p.map(g => '<i style="background:' + KLEUR[g] + '"></i>').join('') + '</div>').join('');
 }
 
 let toastT;
-function toast(t){ $('toast').textContent = t; clearTimeout(toastT); toastT = setTimeout(() => $('toast').textContent = '', 2600); }
+function toast(t){ const el = $('toast'); el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); el.textContent = t; clearTimeout(toastT); toastT = setTimeout(() => $('toast').textContent = '', 2600); }
 
 function controleer(){
   if (sel.length !== 4 || st.klaar) return;
@@ -337,10 +401,10 @@ function controleer(){
   const goed = gs.every(g => g === gs[0]);
   st.pogingen.push(gs);
   if (goed) {
-    st.solved.push(gs[0]); sel = [];
+    st.solved.push(gs[0]); sel = []; nieuw = gs[0];
     if (st.solved.length === 4) { st.klaar = true; st.gewonnen = true; }
   } else {
-    st.fouten++;
+    st.fouten++; valt = true;
     const tel = {}; gs.forEach(g => tel[g] = (tel[g] || 0) + 1);
     const max = Math.max(...Object.values(tel));
     if (st.fouten >= MAXF) { st.klaar = true; st.gewonnen = false; sel = []; }
@@ -348,7 +412,7 @@ function controleer(){
     document.querySelectorAll('.tile.sel').forEach(t => { t.classList.remove('shake'); void t.offsetWidth; t.classList.add('shake'); });
   }
   bewaar();
-  if (st.klaar) { tabs(); setTimeout(teken, goed ? 0 : 400); }
+  if (st.klaar) { tabs(); setTimeout(() => { teken(); if (st.gewonnen) setTimeout(feest, 250); }, goed ? 0 : 400); }
   else setTimeout(teken, goed ? 0 : 400);
 }
 
@@ -356,11 +420,11 @@ $('grid').addEventListener('click', e => {
   const t = e.target.closest('.tile'); if (!t) return;
   const w = t.dataset.w;
   if (sel.includes(w)) sel = sel.filter(x => x !== w);
-  else if (sel.length < 4) sel.push(w);
+  else if (sel.length < 4) { sel.push(w); just = w; }
   teken();
 });
 $('tabs').addEventListener('click', e => { const t = e.target.closest('.tab'); if (t && !t.disabled) kies(+t.dataset.i); });
-$('shuffle').addEventListener('click', () => { volgorde = hussel(volgorde); teken(); });
+$('shuffle').addEventListener('click', () => { volgorde = hussel(volgorde); animIn = true; teken(); });
 $('clear').addEventListener('click', () => { sel = []; teken(); });
 $('check').addEventListener('click', controleer);
 $('copy').addEventListener('click', () => {
@@ -370,6 +434,10 @@ $('copy').addEventListener('click', () => {
     navigator.clipboard.writeText(txt).then(() => { $('copy').textContent = 'Gekopieerd!'; setTimeout(() => $('copy').textContent = 'Kopieer je uitslag', 2000); }, toon);
   } catch(e) { toon(); }
 });
+
+function opnieuw(){ try { localStorage.removeItem(sleutel(dag)); } catch(e) {} kies(dag); window.scrollTo({top: $('tabs').offsetTop - 20, behavior: 'smooth'}); }
+$('again').addEventListener('click', opnieuw);
+$('again2').addEventListener('click', opnieuw);
 
 if (laatste < 0) { $('game').hidden = true; $('wait').hidden = false; tabs(); }
 else kies(test ? 0 : laatste);
